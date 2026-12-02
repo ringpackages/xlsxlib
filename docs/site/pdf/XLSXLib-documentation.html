@@ -1,0 +1,878 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>XLSXLib documentation</title>
+<base href="../"><link rel="stylesheet" href="assets/style.css"><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+:root { --side: 0px; }
+html { scroll-padding-top: 0; font-size: 15px; }
+body { background: #fff; color: #1e2030; font-size: 15px; line-height: 1.55; }
+main { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+article { max-width: none !important; }
+.part { break-before: page; }
+.part h1 { break-after: avoid; }
+@page cover { size: A4; margin: 0; }
+.cover { page: cover; width: 210mm; height: 296.5mm; overflow: hidden; margin: 0; padding: 0; background: #0f0a30; }
+.cover svg { display: block; width: 210mm; height: 296.5mm; }
+.doc-contents { break-before: page; }
+.doc-contents h2 { margin-top: 18px; font-size: 18px; border: 0; }
+.doc-contents ol { margin: 4px 0 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+.doc-contents li { break-inside: avoid; }
+.anchor, .copy, .copy-btn, button { display: none !important; }
+pre { white-space: pre-wrap !important; word-break: break-word; font-size: 11.5px !important; max-height: none !important; overflow: visible !important; }
+pre code { white-space: pre-wrap !important; }
+.tablewrap { overflow: visible !important; border: 1px solid #d9dcea; }
+table { width: 100% !important; max-width: 100% !important; table-layout: auto; font-size: 12.5px; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th, td { word-break: normal; overflow-wrap: break-word; min-width: 0; }
+td:first-child, th:first-child { hyphens: none; }
+td code, th code, td pre { white-space: pre-wrap !important; word-break: normal; overflow-wrap: break-word; }
+.gallery { display: block !important; margin: 10px 0 !important; }
+.item { display: block !important; break-inside: auto; margin: 0 0 16px; box-shadow: none !important; overflow: visible !important; }
+.item .pic { display: block !important; text-align: center; min-height: 0 !important; padding: 12px !important; }
+.item .pic img { max-height: 170px !important; width: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
+.item .info { padding: 10px 14px 12px; }
+.item details { display: block; margin-top: 8px; }
+.item details summary { display: none; }
+.item .pic, .item .info h3, .item .info p, .item .run { break-inside: avoid; break-after: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+figure, .shot { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.callout { break-inside: avoid; }
+/* the closing Next / Where to go next section is small, so that it stays on the page of the text before it */
+article h2[id$='-next'], article h2[id$='-where-to-go-next'] { font-size: 1.15rem; margin: 22px 0 6px; padding-top: 0; }
+article h2[id$='-next']::before, article h2[id$='-where-to-go-next']::before { margin-bottom: 10px; }
+.code.keep { break-inside: avoid; }
+.code .bar { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.stattable th { font-size: 8.5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; text-align: center; }
+.stattable td { font-size: 17px; text-align: center; }
+/* nothing may be wider than the page: one wide element makes the browser shrink every page of the PDF */
+pre, pre code, #p-api td code, #p-api td { overflow-wrap: anywhere !important; word-break: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+.apipart h1 { font-size: 22px; }
+.doc-contents li, .doc-contents a { overflow-wrap: anywhere; }
+#p-api td:last-child code { white-space: pre-wrap; }
+.apipart table { font-size: 10px; }
+.apipart table.api td:first-child, .apipart table.api th:first-child { width: 38mm; min-width: 38mm; }
+.apipart td code, .apipart th code, .apipart p code, .apipart summary code { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.apipart td code { color: #2a2160; }
+.apipart tr, .apipart td, .apipart th { background: none !important; }
+.apipart .tablewrap { border: 0 !important; border-top: 1px solid #d9dcea !important; border-radius: 0 !important; box-shadow: none !important; }
+.apipart .chips { font-size: 9.5px; line-height: 1.35; }
+.apipart details.cls { margin: 0 0 6px; }
+.apipart details.cls > summary { font-size: 13px; font-weight: 700; margin: 12px 0 2px; border-top: 1px solid #d9dcea; padding-top: 6px; break-after: avoid; list-style: none; }
+.apipart h4 { margin: 8px 0 3px; font-size: 11px; break-after: avoid; }
+.apipart p { margin: 2px 0; font-size: 10.5px; }
+.cardtable td.cardname { width: 32%; font-weight: 600; }
+.cards { display: block !important; }
+.cards .card { display: block !important; margin: 2px 0; padding: 2px 0; box-shadow: none !important; border: 0 !important; background: none !important; }
+.hero .btns { display: none; }
+.pager, footer.site { display: none !important; }
+.plaincover { height: 296.5mm; box-sizing: border-box; padding: 90mm 24mm 0; color: #fff; background: linear-gradient(160deg,#0f0a30,#271a72 55%,#4a31b8); }
+.plaincover h1 { font-size: 46px; margin: 0 0 8px; color: #fff; border: 0; }
+.plaincover p { font-size: 20px; margin: 0 0 24px; color: #cfd3ff; }
+.plaincover small { font-size: 13px; color: #aab; }
+</style></head><body>
+<section class="cover"><div class="plaincover"><h1>XLSXLib</h1><p>Excel files for Ring</p><small>Create Microsoft Excel (.xlsx) files in pure Ring: worksheets, cells, formulas, styles, merged cells, filters, frozen panes and images</small></div></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-samples">Samples</a></li></ol><h2>API reference</h2><ol><li><a href="#p-api-excelwriter">ExcelWriter</a></li><li><a href="#p-api-functions">Functions, constants and colors</a></li></ol></section>
+<main><section class="part" id="p-index"><article>
+
+<h2 id="p-index-introduction">Introduction<a class="anchor" href="#p-index-introduction">#</a></h2>
+<p>XLSXLib is a library for creating Microsoft Excel (.xlsx) files using the Ring programming language. It generates fully compatible Office Open XML (ECMA-376) files that can be opened in Microsoft Excel, LibreOffice Calc, Google Sheets, and other spreadsheet applications.</p>
+<h2 id="p-index-features">Features<a class="anchor" href="#p-index-features">#</a></h2>
+<ul><li><strong>Multiple Worksheets</strong> - Create workbooks with many sheets</li><li><strong>Cell Operations</strong> - Set text, numbers, dates, and formulas</li><li><strong>Styling</strong> - Fonts, colors, backgrounds, borders, alignment</li><li><strong>Number Formats</strong> - Currency, percentage, date, time, custom formats</li><li><strong>Column/Row Formatting</strong> - Custom widths and heights</li><li><strong>Merged Cells</strong> - Combine cells horizontally and vertically</li><li><strong>Auto Filter</strong> - Add filter dropdowns to data ranges</li><li><strong>Freeze Panes</strong> - Keep headers visible while scrolling</li><li><strong>Images</strong> - Embed PNG, JPG, BMP, and GIF images</li><li><strong>Formulas</strong> - Full Excel formula support</li><li><strong>No Dependencies</strong> - Pure Ring implementation, no external libraries</li></ul>
+<h2 id="p-index-where-to-go-next">Where to go next<a class="anchor" href="#p-index-where-to-go-next">#</a></h2>
+<ul><li><a href="#p-getting-started">Getting started</a>: install, a simple spreadsheet, the quick export function and styles.</li><li><a href="#p-samples">Samples</a>: the 4 programs of the package.</li><li>API reference: <a href="#p-api-excelwriter">ExcelWriter</a>, <a href="#p-api-functions">Functions, constants and colors</a>.</li></ul>
+<h2 id="p-index-license">License<a class="anchor" href="#p-index-license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="#p-getting-started"><small>Next</small>Getting started</a></div>
+<footer class="site">XLSXLib - Excel files for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-getting-started"><article>
+<h1>Getting started</h1><p class="lead">Install the package and write the first spreadsheets.</p>
+<h2 id="p-getting-started-install">Install<a class="anchor" href="#p-getting-started-install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install xlsxlib from ringpackages</code></pre></div>
+<h2 id="p-getting-started-quick-start">Quick start<a class="anchor" href="#p-getting-started-quick-start">#</a></h2>
+<h3 id="p-getting-started-simple-spreadsheet">Simple Spreadsheet<a class="anchor" href="#p-getting-started-simple-spreadsheet">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">addSheet</span>(<span class="s">"Data"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Hello"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"World"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="n">42</span>)
+excel.<span class="f">save</span>(<span class="s">"output.xlsx"</span>)</code></pre></div>
+<h3 id="p-getting-started-quick-export-function">Quick Export Function<a class="anchor" href="#p-getting-started-quick-export-function">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+data = [
+    [<span class="s">"Name"</span>, <span class="s">"Age"</span>, <span class="s">"City"</span>],
+    [<span class="s">"Ahmed"</span>, <span class="n">25</span>, <span class="s">"Cairo"</span>],
+    [<span class="s">"Sara"</span>, <span class="n">30</span>, <span class="s">"Riyadh"</span>]
+]
+
+quickExcel(<span class="s">"output.xlsx"</span>, data, <span class="s">"People"</span>)</code></pre></div>
+<h3 id="p-getting-started-using-styles">Using Styles<a class="anchor" href="#p-getting-started-using-styles">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">addSheet</span>(<span class="s">"Report"</span>)
+
+<span class="c"># Create a header style</span>
+headerStyle = excel.<span class="f">createStyle</span>([
+    :bold = <span class="k">true</span>,
+    :bgColor = <span class="s">"4472C4"</span>,
+    :fontColor = <span class="s">"FFFFFF"</span>,
+    :align = <span class="s">"center"</span>
+])
+
+<span class="c"># Apply style to cells</span>
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Product"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Price"</span>, headerStyle)
+
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Laptop"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">999.99</span>)
+
+excel.<span class="f">save</span>(<span class="s">"report.xlsx"</span>)</code></pre></div>
+<div class="pager"><a href="#p-index"><small>Previous</small>Overview</a><a class="next" href="#p-samples"><small>Next</small>Samples</a></div>
+<footer class="site">XLSXLib - Excel files for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-samples"><article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingXLSXLib</code>. Each sample writes an <code>.xlsx</code> file with the name of the sample to the current folder. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#p-samples-demohelloring"><code>demo_hello.ring</code></a></td><td>A simple spreadsheet</td><td><a href="https://github.com/ringpackages/xlsxlib/blob/main/samples/UsingXLSXLib/demo_hello.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-demoquickring"><code>demo_quick.ring</code></a></td><td>Quick export of a 2D list using <code>quickExcel()</code></td><td><a href="https://github.com/ringpackages/xlsxlib/blob/main/samples/UsingXLSXLib/demo_quick.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-demostylesring"><code>demo_styles.ring</code></a></td><td>Cell styles</td><td><a href="https://github.com/ringpackages/xlsxlib/blob/main/samples/UsingXLSXLib/demo_styles.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-demogeneralring"><code>demo_general.ring</code></a></td><td>A larger demo: styles, merged cells, auto filter, frozen panes, images and multiple sheets</td><td><a href="https://github.com/ringpackages/xlsxlib/blob/main/samples/UsingXLSXLib/demo_general.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="p-samples-source-code">Source code<a class="anchor" href="#p-samples-source-code">#</a></h2>
+<h3 id="p-samples-demohelloring">demo_hello.ring<a class="anchor" href="#p-samples-demohelloring">#</a></h3>
+<details open class="src"><summary>samples/UsingXLSXLib/demo_hello.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXLSXLib/demo_hello.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".xlsx"</span>)
+? <span class="s">"Generate File: "</span> + cFileName
+
+<span class="k">new</span> <span class="t">ExcelWriter</span>() {
+	addSheet(<span class="s">"Data"</span>)
+	setCell(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Hello"</span>)
+	setCell(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"World"</span>)
+	setCell(<span class="n">2</span>, <span class="n">1</span>, <span class="n">2026</span>)
+	save(cFileName)
+}</code></pre></div></details>
+<h3 id="p-samples-demoquickring">demo_quick.ring<a class="anchor" href="#p-samples-demoquickring">#</a></h3>
+<details open class="src"><summary>samples/UsingXLSXLib/demo_quick.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXLSXLib/demo_quick.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".xlsx"</span>)
+? <span class="s">"Generate File: "</span> + cFileName
+
+data = [
+    [<span class="s">"Name"</span>, <span class="s">"Age"</span>, <span class="s">"City"</span>],
+    [<span class="s">"Ahmed"</span>, <span class="n">25</span>, <span class="s">"Cairo"</span>],
+    [<span class="s">"Rola"</span>, <span class="n">30</span>, <span class="s">"Riyadh"</span>]
+]
+
+quickExcel(cFileName, data, <span class="s">"People"</span>)</code></pre></div></details>
+<h3 id="p-samples-demostylesring">demo_styles.ring<a class="anchor" href="#p-samples-demostylesring">#</a></h3>
+<details open class="src"><summary>samples/UsingXLSXLib/demo_styles.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXLSXLib/demo_styles.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".xlsx"</span>)
+? <span class="s">"Generate File: "</span> + cFileName
+
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">addSheet</span>(<span class="s">"Report"</span>)
+
+<span class="c"># Create a header style</span>
+headerStyle = excel.<span class="f">createStyle</span>([
+    :bold = <span class="k">true</span>,
+    :bgColor = <span class="s">"4472C4"</span>,
+    :fontColor = <span class="s">"FFFFFF"</span>,
+    :align = <span class="s">"center"</span>
+])
+
+<span class="c"># Apply style to cells</span>
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Product"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Price"</span>, headerStyle)
+
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Laptop"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">999.99</span>)
+
+excel.<span class="f">save</span>(cFileName)</code></pre></div></details>
+<h3 id="p-samples-demogeneralring">demo_general.ring<a class="anchor" href="#p-samples-demogeneralring">#</a></h3>
+<details open class="src"><summary>samples/UsingXLSXLib/demo_general.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXLSXLib/demo_general.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+    XLSXLib Demo - Excel File Creation in Ring
+*/</span>
+
+<span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+? <span class="s">"=============================================="</span>
+? <span class="s">"   XLSXLib Demo - Excel Creation in Ring"</span>
+? <span class="s">"=============================================="</span>
+? <span class="s">""</span>
+
+<span class="c"># Demo 1: Simple Spreadsheet</span>
+? <span class="s">"Demo 1: Creating a simple spreadsheet..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Simple Spreadsheet"</span>)
+excel.<span class="f">setAuthor</span>(<span class="s">"Ring Programmer"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Data"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Name"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Age"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="s">"City"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Ahmed"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">25</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">3</span>, <span class="s">"Cairo"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Sara"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="n">30</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">3</span>, <span class="s">"Riyadh"</span>)
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo1_simple.xlsx"</span>)
+    ? <span class="s">"  Created: demo1_simple.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo1_simple.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 2: Multiple Sheets</span>
+? <span class="s">"Demo 2: Creating workbook with multiple sheets..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Multi-Sheet Workbook"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Sales"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Product"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Revenue"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Laptops"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">50000</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Phones"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="n">35000</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Expenses"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Category"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Amount"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Salaries"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">25000</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Rent"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="n">5000</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Summary"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Total Revenue"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">85000</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Total Expenses"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">30000</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Profit"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="n">55000</span>)
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo2_multiple_sheets.xlsx"</span>)
+    ? <span class="s">"  Created: demo2_multiple_sheets.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo2_multiple_sheets.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 3: Formulas</span>
+? <span class="s">"Demo 3: Creating spreadsheet with formulas..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Formulas Demo"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Calculations"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Item"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Quantity"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="s">"Price"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">4</span>, <span class="s">"Total"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Apples"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">10</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">3</span>, <span class="n">2.50</span>)
+excel.<span class="f">setFormula</span>(<span class="n">2</span>, <span class="n">4</span>, <span class="s">"B2*C2"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Oranges"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="n">15</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">3</span>, <span class="n">1.75</span>)
+excel.<span class="f">setFormula</span>(<span class="n">3</span>, <span class="n">4</span>, <span class="s">"B3*C3"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">1</span>, <span class="s">"Bananas"</span>)
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">2</span>, <span class="n">20</span>)
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">3</span>, <span class="n">0.99</span>)
+excel.<span class="f">setFormula</span>(<span class="n">4</span>, <span class="n">4</span>, <span class="s">"B4*C4"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">6</span>, <span class="n">1</span>, <span class="s">"Grand Total:"</span>)
+excel.<span class="f">setFormula</span>(<span class="n">6</span>, <span class="n">4</span>, <span class="s">"SUM(D2:D4)"</span>)
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo3_formulas.xlsx"</span>)
+    ? <span class="s">"  Created: demo3_formulas.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo3_formulas.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 4: Styling</span>
+? <span class="s">"Demo 4: Creating spreadsheet with styles..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Styled Spreadsheet"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Styled Data"</span>)
+
+<span class="c"># Create styles</span>
+headerStyle = excel.<span class="f">createStyle</span>([
+    :bold = <span class="k">true</span>, 
+    :bgColor = <span class="s">"4472C4"</span>, 
+    :fontColor = <span class="s">"FFFFFF"</span>,
+    :align = <span class="s">"center"</span>
+])
+
+currencyStyle = excel.<span class="f">createStyle</span>([
+    :numberFormat = <span class="n">164</span>,
+    :align = <span class="s">"right"</span>
+])
+
+highlightStyle = excel.<span class="f">createStyle</span>([
+    :bold = <span class="k">true</span>,
+    :bgColor = <span class="s">"FFFF00"</span>
+])
+
+<span class="c"># Apply styles</span>
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Product"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Price"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="s">"Status"</span>, headerStyle)
+
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Laptop"</span>)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">999.99</span>, currencyStyle)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">3</span>, <span class="s">"In Stock"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Phone"</span>)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="n">599.99</span>, currencyStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">3</span>, <span class="n">3</span>, <span class="s">"Low Stock"</span>, highlightStyle)
+
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">1</span>, <span class="s">"Tablet"</span>)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">4</span>, <span class="n">2</span>, <span class="n">399.99</span>, currencyStyle)
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">3</span>, <span class="s">"In Stock"</span>)
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo4_styled.xlsx"</span>)
+    ? <span class="s">"  Created: demo4_styled.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo4_styled.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 5: Column Widths and Row Heights</span>
+? <span class="s">"Demo 5: Creating spreadsheet with custom dimensions..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Custom Dimensions"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Dimensions"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Wide Column"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Normal"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="s">"Another Wide Column"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"This column is extra wide"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="s">"Normal width"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">3</span>, <span class="s">"Also wide"</span>)
+
+excel.<span class="f">setColumnWidth</span>(<span class="n">1</span>, <span class="n">30</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">3</span>, <span class="n">25</span>)
+excel.<span class="f">setRowHeight</span>(<span class="n">1</span>, <span class="n">30</span>)
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo5_dimensions.xlsx"</span>)
+    ? <span class="s">"  Created: demo5_dimensions.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo5_dimensions.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 6: Merged Cells</span>
+? <span class="s">"Demo 6: Creating spreadsheet with merged cells..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Merged Cells"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Report"</span>)
+
+<span class="c"># Merge cells for title</span>
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Quarterly Sales Report"</span>)
+excel.<span class="f">mergeCells</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">4</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Region"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="s">"Q1"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">3</span>, <span class="s">"Q2"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">4</span>, <span class="s">"Total"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">1</span>, <span class="s">"North"</span>)
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">2</span>, <span class="n">10000</span>)
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">3</span>, <span class="n">12000</span>)
+excel.<span class="f">setFormula</span>(<span class="n">4</span>, <span class="n">4</span>, <span class="s">"B4+C4"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">5</span>, <span class="n">1</span>, <span class="s">"South"</span>)
+excel.<span class="f">setCell</span>(<span class="n">5</span>, <span class="n">2</span>, <span class="n">8000</span>)
+excel.<span class="f">setCell</span>(<span class="n">5</span>, <span class="n">3</span>, <span class="n">9500</span>)
+excel.<span class="f">setFormula</span>(<span class="n">5</span>, <span class="n">4</span>, <span class="s">"B5+C5"</span>)
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo6_merged.xlsx"</span>)
+    ? <span class="s">"  Created: demo6_merged.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo6_merged.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 7: Auto Filter</span>
+? <span class="s">"Demo 7: Creating spreadsheet with auto filter..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Auto Filter Demo"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Employees"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Name"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Department"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="s">"Salary"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Ahmed"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="s">"Engineering"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">3</span>, <span class="n">75000</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Sara"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="s">"Marketing"</span>)
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">3</span>, <span class="n">65000</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">1</span>, <span class="s">"Omar"</span>)
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">2</span>, <span class="s">"Engineering"</span>)
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">3</span>, <span class="n">70000</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">5</span>, <span class="n">1</span>, <span class="s">"Fatima"</span>)
+excel.<span class="f">setCell</span>(<span class="n">5</span>, <span class="n">2</span>, <span class="s">"HR"</span>)
+excel.<span class="f">setCell</span>(<span class="n">5</span>, <span class="n">3</span>, <span class="n">60000</span>)
+
+excel.<span class="f">setAutoFilter</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">5</span>, <span class="n">3</span>)
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo7_autofilter.xlsx"</span>)
+    ? <span class="s">"  Created: demo7_autofilter.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo7_autofilter.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 8: Freeze Panes</span>
+? <span class="s">"Demo 8: Creating spreadsheet with frozen panes..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Freeze Panes"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Data"</span>)
+
+<span class="c"># Header row</span>
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"ID"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Name"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="s">"Value"</span>)
+
+<span class="c"># Data rows</span>
+<span class="k">for</span> i = <span class="n">2</span> <span class="k">to</span> <span class="n">50</span>
+    excel.<span class="f">setCell</span>(i, <span class="n">1</span>, i - <span class="n">1</span>)
+    excel.<span class="f">setCell</span>(i, <span class="n">2</span>, <span class="s">"Item "</span> + (i - <span class="n">1</span>))
+    excel.<span class="f">setCell</span>(i, <span class="n">3</span>, (i - <span class="n">1</span>) * <span class="n">100</span>)
+<span class="k">next</span>
+
+<span class="c"># Freeze the header row</span>
+excel.<span class="f">freezeTopRow</span>()
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo8_freeze_panes.xlsx"</span>)
+    ? <span class="s">"  Created: demo8_freeze_panes.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo8_freeze_panes.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 9: Quick Export</span>
+? <span class="s">"Demo 9: Using quick export function..."</span>
+data = [
+    [<span class="s">"Product"</span>, <span class="s">"Category"</span>, <span class="s">"Price"</span>],
+    [<span class="s">"Laptop"</span>, <span class="s">"Electronics"</span>, <span class="n">999</span>],
+    [<span class="s">"Mouse"</span>, <span class="s">"Accessories"</span>, <span class="n">25</span>],
+    [<span class="s">"Keyboard"</span>, <span class="s">"Accessories"</span>, <span class="n">75</span>],
+    [<span class="s">"Monitor"</span>, <span class="s">"Electronics"</span>, <span class="n">350</span>]
+]
+
+quickExcel(<span class="s">"demo9_quick.xlsx"</span>, data, <span class="s">"Products"</span>)
+? <span class="s">"  Created: demo9_quick.xlsx"</span>
+
+<span class="c"># Demo 10: Multiple sheets from list</span>
+? <span class="s">"Demo 10: Creating multiple sheets from list..."</span>
+dataList = [
+    [<span class="s">"Q1 Sales"</span>, [
+        [<span class="s">"Product"</span>, <span class="s">"Revenue"</span>],
+        [<span class="s">"Laptops"</span>, <span class="n">50000</span>],
+        [<span class="s">"Phones"</span>, <span class="n">35000</span>]
+    ], <span class="k">true</span>],
+    [<span class="s">"Q2 Sales"</span>, [
+        [<span class="s">"Product"</span>, <span class="s">"Revenue"</span>],
+        [<span class="s">"Laptops"</span>, <span class="n">55000</span>],
+        [<span class="s">"Phones"</span>, <span class="n">40000</span>]
+    ], <span class="k">true</span>]
+]
+
+listsToExcel(dataList, <span class="s">"demo10_multi_sheet.xlsx"</span>)
+? <span class="s">"  Created: demo10_multi_sheet.xlsx"</span>
+
+<span class="c"># Demo 11: Images</span>
+? <span class="s">"Demo 11: Creating spreadsheet with images..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Images Demo"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Images"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Product Catalog with Images"</span>)
+excel.<span class="f">mergeCells</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">5</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Product 1:"</span>)
+
+<span class="c"># Try to add images if they exist</span>
+<span class="k">if</span> fexists(<span class="s">"images/test1.png"</span>)
+    excel.<span class="f">addImage</span>(<span class="s">"images/test1.png"</span>, <span class="n">4</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">4</span>)
+    excel.<span class="f">setCell</span>(<span class="n">9</span>, <span class="n">1</span>, <span class="s">"Image: images/test1.png"</span>)
+<span class="k">else</span>
+    excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">1</span>, <span class="s">"(images/test1.png not found)"</span>)
+<span class="k">ok</span>
+
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">6</span>, <span class="s">"Product 2:"</span>)
+<span class="k">if</span> fexists(<span class="s">"images/test2.jpg"</span>)
+    excel.<span class="f">addImage</span>(<span class="s">"images/test2.jpg"</span>, <span class="n">4</span>, <span class="n">6</span>, <span class="n">4</span>, <span class="n">4</span>)
+    excel.<span class="f">setCell</span>(<span class="n">9</span>, <span class="n">6</span>, <span class="s">"Image: images/test2.jpg"</span>)
+<span class="k">else</span>
+    excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">6</span>, <span class="s">"(images/test2.jpg not found)"</span>)
+<span class="k">ok</span>
+
+excel.<span class="f">setCell</span>(<span class="n">11</span>, <span class="n">1</span>, <span class="s">"Product 3:"</span>)
+<span class="k">if</span> fexists(<span class="s">"images/test3.bmp"</span>)
+    excel.<span class="f">addImage</span>(<span class="s">"images/test3.bmp"</span>, <span class="n">12</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">4</span>)
+    excel.<span class="f">setCell</span>(<span class="n">17</span>, <span class="n">1</span>, <span class="s">"Image: images/test3.bmp"</span>)
+<span class="k">else</span>
+    excel.<span class="f">setCell</span>(<span class="n">12</span>, <span class="n">1</span>, <span class="s">"(images/test3.bmp not found)"</span>)
+<span class="k">ok</span>
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo11_images.xlsx"</span>)
+    ? <span class="s">"  Created: demo11_images.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo11_images.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 12: Comprehensive Report</span>
+? <span class="s">"Demo 12: Creating comprehensive sales report..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Sales Report 2025"</span>)
+excel.<span class="f">setAuthor</span>(<span class="s">"Sales Department"</span>)
+excel.<span class="f">setCompany</span>(<span class="s">"ABC Corporation"</span>)
+
+<span class="c"># Summary Sheet</span>
+excel.<span class="f">addSheet</span>(<span class="s">"Summary"</span>)
+
+titleStyle = excel.<span class="f">createStyle</span>([:bold = <span class="k">true</span>, :fontSize = <span class="n">16</span>, :align = <span class="s">"center"</span>])
+headerStyle = excel.<span class="f">createHeaderStyle</span>()
+currencyStyle = excel.<span class="f">createStyle</span>([:align = <span class="s">"right"</span>])
+totalStyle = excel.<span class="f">createStyle</span>([:bold = <span class="k">true</span>, :bgColor = <span class="s">"E2EFDA"</span>])
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Annual Sales Report 2025"</span>, titleStyle)
+excel.<span class="f">mergeCells</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">4</span>)
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Quarter"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="s">"Revenue"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">3</span>, <span class="n">3</span>, <span class="s">"Expenses"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">3</span>, <span class="n">4</span>, <span class="s">"Profit"</span>, headerStyle)
+
+excel.<span class="f">setCell</span>(<span class="n">4</span>, <span class="n">1</span>, <span class="s">"Q1"</span>)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">4</span>, <span class="n">2</span>, <span class="n">250000</span>, currencyStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">4</span>, <span class="n">3</span>, <span class="n">180000</span>, currencyStyle)
+excel.<span class="f">setFormula</span>(<span class="n">4</span>, <span class="n">4</span>, <span class="s">"B4-C4"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">5</span>, <span class="n">1</span>, <span class="s">"Q2"</span>)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">5</span>, <span class="n">2</span>, <span class="n">280000</span>, currencyStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">5</span>, <span class="n">3</span>, <span class="n">190000</span>, currencyStyle)
+excel.<span class="f">setFormula</span>(<span class="n">5</span>, <span class="n">4</span>, <span class="s">"B5-C5"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">6</span>, <span class="n">1</span>, <span class="s">"Q3"</span>)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">6</span>, <span class="n">2</span>, <span class="n">310000</span>, currencyStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">6</span>, <span class="n">3</span>, <span class="n">200000</span>, currencyStyle)
+excel.<span class="f">setFormula</span>(<span class="n">6</span>, <span class="n">4</span>, <span class="s">"B6-C6"</span>)
+
+excel.<span class="f">setCell</span>(<span class="n">7</span>, <span class="n">1</span>, <span class="s">"Q4"</span>)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">7</span>, <span class="n">2</span>, <span class="n">350000</span>, currencyStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">7</span>, <span class="n">3</span>, <span class="n">220000</span>, currencyStyle)
+excel.<span class="f">setFormula</span>(<span class="n">7</span>, <span class="n">4</span>, <span class="s">"B7-C7"</span>)
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">9</span>, <span class="n">1</span>, <span class="s">"Total"</span>, totalStyle)
+excel.<span class="f">setFormula</span>(<span class="n">9</span>, <span class="n">2</span>, <span class="s">"SUM(B4:B7)"</span>)
+excel.<span class="f">setFormula</span>(<span class="n">9</span>, <span class="n">3</span>, <span class="s">"SUM(C4:C7)"</span>)
+excel.<span class="f">setFormula</span>(<span class="n">9</span>, <span class="n">4</span>, <span class="s">"SUM(D4:D7)"</span>)
+
+excel.<span class="f">setColumnWidth</span>(<span class="n">1</span>, <span class="n">15</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">2</span>, <span class="n">15</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">3</span>, <span class="n">15</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">4</span>, <span class="n">15</span>)
+
+excel.<span class="f">setAutoFilter</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="n">7</span>, <span class="n">4</span>)
+excel.<span class="f">freezeTopRow</span>()
+
+<span class="c"># Details Sheet</span>
+excel.<span class="f">addSheet</span>(<span class="s">"Details"</span>)
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Product"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Category"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="s">"Units Sold"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">4</span>, <span class="s">"Unit Price"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">5</span>, <span class="s">"Total Revenue"</span>, headerStyle)
+
+products = [
+    [<span class="s">"Laptop Pro"</span>, <span class="s">"Electronics"</span>, <span class="n">450</span>, <span class="n">1299</span>],
+    [<span class="s">"Laptop Basic"</span>, <span class="s">"Electronics"</span>, <span class="n">800</span>, <span class="n">699</span>],
+    [<span class="s">"Wireless Mouse"</span>, <span class="s">"Accessories"</span>, <span class="n">2500</span>, <span class="n">29</span>],
+    [<span class="s">"Mechanical Keyboard"</span>, <span class="s">"Accessories"</span>, <span class="n">1200</span>, <span class="n">89</span>],
+    [<span class="s">"4K Monitor"</span>, <span class="s">"Electronics"</span>, <span class="n">600</span>, <span class="n">449</span>],
+    [<span class="s">"USB Hub"</span>, <span class="s">"Accessories"</span>, <span class="n">3000</span>, <span class="n">25</span>],
+    [<span class="s">"Webcam HD"</span>, <span class="s">"Electronics"</span>, <span class="n">1500</span>, <span class="n">79</span>],
+    [<span class="s">"Headphones"</span>, <span class="s">"Accessories"</span>, <span class="n">2000</span>, <span class="n">149</span>]
+]
+
+row = <span class="n">2</span>
+productsLen = len(products)
+<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> productsLen
+    p = products[i]
+    excel.<span class="f">setCell</span>(row, <span class="n">1</span>, p[<span class="n">1</span>])
+    excel.<span class="f">setCell</span>(row, <span class="n">2</span>, p[<span class="n">2</span>])
+    excel.<span class="f">setCell</span>(row, <span class="n">3</span>, p[<span class="n">3</span>])
+    excel.<span class="f">setCellWithStyle</span>(row, <span class="n">4</span>, p[<span class="n">4</span>], currencyStyle)
+    excel.<span class="f">setFormula</span>(row, <span class="n">5</span>, <span class="s">"C"</span> + row + <span class="s">"*D"</span> + row)
+    row++
+<span class="k">next</span>
+
+excel.<span class="f">setColumnWidth</span>(<span class="n">1</span>, <span class="n">20</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">2</span>, <span class="n">15</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">3</span>, <span class="n">12</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">4</span>, <span class="n">12</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">5</span>, <span class="n">15</span>)
+
+excel.<span class="f">setAutoFilter</span>(<span class="n">1</span>, <span class="n">1</span>, row - <span class="n">1</span>, <span class="n">5</span>)
+excel.<span class="f">freezeTopRow</span>()
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo12_comprehensive.xlsx"</span>)
+    ? <span class="s">"  Created: demo12_comprehensive.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo12_comprehensive.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 13: Border Styles</span>
+? <span class="s">"Demo 13: Creating spreadsheet with border styles..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Border Styles"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Borders"</span>)
+
+thinBorder = excel.<span class="f">createStyle</span>([:border = <span class="s">"thin"</span>])
+mediumBorder = excel.<span class="f">createStyle</span>([:border = <span class="s">"medium"</span>])
+thickBorder = excel.<span class="f">createStyle</span>([:border = <span class="s">"thick"</span>])
+doubleBorder = excel.<span class="f">createStyle</span>([:border = <span class="s">"double"</span>])
+
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Border Styles Demo"</span>)
+excel.<span class="f">mergeCells</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">3</span>)
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Thin Border"</span>, thinBorder)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">3</span>, <span class="n">2</span>, <span class="s">"Cell 1"</span>, thinBorder)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">3</span>, <span class="n">3</span>, <span class="s">"Cell 2"</span>, thinBorder)
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">5</span>, <span class="n">1</span>, <span class="s">"Medium Border"</span>, mediumBorder)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">5</span>, <span class="n">2</span>, <span class="s">"Cell 1"</span>, mediumBorder)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">5</span>, <span class="n">3</span>, <span class="s">"Cell 2"</span>, mediumBorder)
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">7</span>, <span class="n">1</span>, <span class="s">"Thick Border"</span>, thickBorder)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">7</span>, <span class="n">2</span>, <span class="s">"Cell 1"</span>, thickBorder)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">7</span>, <span class="n">3</span>, <span class="s">"Cell 2"</span>, thickBorder)
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">9</span>, <span class="n">1</span>, <span class="s">"Double Border"</span>, doubleBorder)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">9</span>, <span class="n">2</span>, <span class="s">"Cell 1"</span>, doubleBorder)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">9</span>, <span class="n">3</span>, <span class="s">"Cell 2"</span>, doubleBorder)
+
+excel.<span class="f">setColumnWidth</span>(<span class="n">1</span>, <span class="n">18</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">2</span>, <span class="n">12</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">3</span>, <span class="n">12</span>)
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo13_borders.xlsx"</span>)
+    ? <span class="s">"  Created: demo13_borders.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo13_borders.xlsx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 14: Color Palette</span>
+? <span class="s">"Demo 14: Creating spreadsheet with colors..."</span>
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">setTitle</span>(<span class="s">"Color Demo"</span>)
+
+excel.<span class="f">addSheet</span>(<span class="s">"Colors"</span>)
+
+colors = [
+    <span class="s">"red"</span>, <span class="s">"green"</span>, <span class="s">"blue"</span>, <span class="s">"yellow"</span>, <span class="s">"orange"</span>, <span class="s">"purple"</span>,
+    <span class="s">"navy"</span>, <span class="s">"teal"</span>, <span class="s">"maroon"</span>, <span class="s">"gray"</span>, <span class="s">"silver"</span>, <span class="s">"lime"</span>
+]
+
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Background Colors"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="s">"Font Colors"</span>)
+
+row = <span class="n">3</span>
+colorsLen = len(colors)
+<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> colorsLen
+    color = colors[i]
+    
+    bgStyle = excel.<span class="f">createStyle</span>([:bgColor = color])
+    fontStyle = excel.<span class="f">createStyle</span>([:fontColor = color, :bold = <span class="k">true</span>])
+    
+    excel.<span class="f">setCellWithStyle</span>(row, <span class="n">1</span>, color, bgStyle)
+    excel.<span class="f">setCellWithStyle</span>(row, <span class="n">3</span>, color, fontStyle)
+    
+    row++
+<span class="k">next</span>
+
+excel.<span class="f">setColumnWidth</span>(<span class="n">1</span>, <span class="n">15</span>)
+excel.<span class="f">setColumnWidth</span>(<span class="n">3</span>, <span class="n">15</span>)
+
+<span class="k">if</span> excel.<span class="f">save</span>(<span class="s">"demo14_colors.xlsx"</span>)
+    ? <span class="s">"  Created: demo14_colors.xlsx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo14_colors.xlsx"</span>
+<span class="k">ok</span>
+
+? <span class="s">""</span>
+? <span class="s">"=============================================="</span>
+? <span class="s">"   All demos completed!"</span>
+? <span class="s">"=============================================="</span>
+? <span class="s">""</span>
+? <span class="s">"Created files:"</span>
+? <span class="s">"  1. demo1_simple.xlsx"</span>
+? <span class="s">"  2. demo2_multiple_sheets.xlsx"</span>
+? <span class="s">"  3. demo3_formulas.xlsx"</span>
+? <span class="s">"  4. demo4_styled.xlsx"</span>
+? <span class="s">"  5. demo5_dimensions.xlsx"</span>
+? <span class="s">"  6. demo6_merged.xlsx"</span>
+? <span class="s">"  7. demo7_autofilter.xlsx"</span>
+? <span class="s">"  8. demo8_freeze_panes.xlsx"</span>
+? <span class="s">"  9. demo9_quick.xlsx"</span>
+? <span class="s">"  10. demo10_multi_sheet.xlsx"</span>
+? <span class="s">"  11. demo11_images.xlsx"</span>
+? <span class="s">"  12. demo12_comprehensive.xlsx"</span>
+? <span class="s">"  13. demo13_borders.xlsx"</span>
+? <span class="s">"  14. demo14_colors.xlsx"</span></code></pre></div></details>
+<div class="pager"><a href="#p-getting-started"><small>Previous</small>Getting started</a><a class="next" href="#p-api-excelwriter"><small>Next</small>ExcelWriter</a></div>
+<footer class="site">XLSXLib - Excel files for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-excelwriter"><article>
+<h1>ExcelWriter</h1><p class="lead">The class that builds a workbook: sheets, cells, styles, merged cells, filters, frozen panes, images and saving.</p>
+<h2 id="p-api-excelwriter-excelwriter-class">ExcelWriter Class<a class="anchor" href="#p-api-excelwriter-excelwriter-class">#</a></h2>
+<h3 id="p-api-excelwriter-constructor">Constructor<a class="anchor" href="#p-api-excelwriter-constructor">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()</code></pre></div>
+<p>Creates a new Excel workbook.</p>
+<h2 id="p-api-excelwriter-document-properties">Document Properties<a class="anchor" href="#p-api-excelwriter-document-properties">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setAuthor(author)</code></td><td>Set document author</td></tr><tr><td><code>setTitle(title)</code></td><td>Set document title</td></tr><tr><td><code>setCompany(company)</code></td><td>Set company name</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setAuthor</span>(<span class="s">"John Doe"</span>)
+excel.<span class="f">setTitle</span>(<span class="s">"Sales Report 2025"</span>)
+excel.<span class="f">setCompany</span>(<span class="s">"ABC Corporation"</span>)</code></pre></div>
+<h2 id="p-api-excelwriter-sheet-management">Sheet Management<a class="anchor" href="#p-api-excelwriter-sheet-management">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addSheet(name)</code></td><td>Add a new worksheet</td></tr><tr><td><code>selectSheet(index)</code></td><td>Select sheet by index (1-based)</td></tr><tr><td><code>selectSheetByName(name)</code></td><td>Select sheet by name</td></tr><tr><td><code>getSheetCount()</code></td><td>Get number of sheets</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">addSheet</span>(<span class="s">"Sales"</span>)
+excel.<span class="f">addSheet</span>(<span class="s">"Expenses"</span>)
+excel.<span class="f">selectSheet</span>(<span class="n">1</span>)        <span class="c"># Select first sheet</span>
+excel.<span class="f">selectSheetByName</span>(<span class="s">"Expenses"</span>)  <span class="c"># Select by name</span>
+? excel.<span class="f">getSheetCount</span>()     <span class="c"># Output: 2</span></code></pre></div>
+<h2 id="p-api-excelwriter-cell-operations">Cell Operations<a class="anchor" href="#p-api-excelwriter-cell-operations">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setCell(row, col, value)</code></td><td>Set cell value (auto-detects type)</td></tr><tr><td><code>setCellWithStyle(row, col, value, styleId)</code></td><td>Set cell with specific style</td></tr><tr><td><code>setFormula(row, col, formula)</code></td><td>Set cell formula (without =)</td></tr><tr><td><code>setNumber(row, col, value)</code></td><td>Set numeric value</td></tr><tr><td><code>setDate(row, col, year, month, day)</code></td><td>Set date value</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Text"</span>)          <span class="c"># String</span>
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">42</span>)              <span class="c"># Number</span>
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="n">3.14159</span>)         <span class="c"># Decimal</span>
+excel.<span class="f">setFormula</span>(<span class="n">1</span>, <span class="n">4</span>, <span class="s">"A1&amp;B1"</span>)      <span class="c"># Formula (without =)</span>
+excel.<span class="f">setFormula</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"SUM(A1:C1)"</span>) <span class="c"># Sum formula</span>
+excel.<span class="f">setDate</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="n">2025</span>, <span class="n">12</span>, <span class="n">25</span>)    <span class="c"># Date</span></code></pre></div>
+<h2 id="p-api-excelwriter-bulk-data-operations">Bulk Data Operations<a class="anchor" href="#p-api-excelwriter-bulk-data-operations">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>exportList(data, startRow, startCol, hasHeader)</code></td><td>Export 2D list to cells</td></tr><tr><td><code>setRow(row, values, startCol)</code></td><td>Set entire row</td></tr><tr><td><code>setColumn(col, values, startRow)</code></td><td>Set entire column</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Export a 2D list with header formatting</span>
+data = [
+    [<span class="s">"Name"</span>, <span class="s">"Score"</span>],
+    [<span class="s">"Alice"</span>, <span class="n">95</span>],
+    [<span class="s">"Bob"</span>, <span class="n">87</span>]
+]
+excel.<span class="f">exportList</span>(data, <span class="n">1</span>, <span class="n">1</span>, <span class="k">true</span>)  <span class="c"># true = first row is header</span>
+
+<span class="c"># Set a row of values</span>
+excel.<span class="f">setRow</span>(<span class="n">5</span>, [<span class="s">"Total"</span>, <span class="n">182</span>], <span class="n">1</span>)
+
+<span class="c"># Set a column of values</span>
+excel.<span class="f">setColumn</span>(<span class="n">3</span>, [<span class="s">"A"</span>, <span class="s">"B"</span>, <span class="s">"C"</span>], <span class="n">1</span>)</code></pre></div>
+<h2 id="p-api-excelwriter-styling">Styling<a class="anchor" href="#p-api-excelwriter-styling">#</a></h2>
+<h3 id="p-api-excelwriter-creating-styles">Creating Styles<a class="anchor" href="#p-api-excelwriter-creating-styles">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>styleId = excel.<span class="f">createStyle</span>(options)</code></pre></div>
+<p><strong>Available Options:</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:bold</code></td><td>Boolean</td><td>Bold text</td></tr><tr><td><code>:italic</code></td><td>Boolean</td><td>Italic text</td></tr><tr><td><code>:fontName</code></td><td>String</td><td>Font name (e.g., "Arial")</td></tr><tr><td><code>:fontSize</code></td><td>Number</td><td>Font size in points</td></tr><tr><td><code>:fontColor</code></td><td>String</td><td>Font color (name or hex)</td></tr><tr><td><code>:bgColor</code></td><td>String</td><td>Background color (name or hex)</td></tr><tr><td><code>:align</code></td><td>String</td><td>Horizontal alignment: "left", "center", "right"</td></tr><tr><td><code>:valign</code></td><td>String</td><td>Vertical alignment: "top", "center", "bottom"</td></tr><tr><td><code>:wrap</code></td><td>Boolean</td><td>Wrap text in cell</td></tr><tr><td><code>:border</code></td><td>String</td><td>Border style (see below)</td></tr><tr><td><code>:borderColor</code></td><td>String</td><td>Border color (name or hex)</td></tr><tr><td><code>:numberFormat</code></td><td>Number</td><td>Number format ID (see constants)</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Create a custom style</span>
+myStyle = excel.<span class="f">createStyle</span>([
+    :bold = <span class="k">true</span>,
+    :italic = <span class="k">true</span>,
+    :fontName = <span class="s">"Arial"</span>,
+    :fontSize = <span class="n">14</span>,
+    :fontColor = <span class="s">"FF0000"</span>,
+    :bgColor = <span class="s">"FFFF00"</span>,
+    :align = <span class="s">"center"</span>,
+    :valign = <span class="s">"center"</span>,
+    :wrap = <span class="k">true</span>,
+    :border = <span class="s">"thin"</span>,
+    :borderColor = <span class="s">"000000"</span>
+])
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Styled Cell"</span>, myStyle)</code></pre></div>
+<h3 id="p-api-excelwriter-pre-defined-style-methods">Pre-defined Style Methods<a class="anchor" href="#p-api-excelwriter-pre-defined-style-methods">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>createHeaderStyle()</code></td><td>Blue background, white bold text, centered</td></tr><tr><td><code>createCurrencyStyle()</code></td><td>Currency number format</td></tr><tr><td><code>createPercentageStyle()</code></td><td>Percentage number format</td></tr><tr><td><code>createDateStyle()</code></td><td>Date number format</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>headerStyle = excel.<span class="f">createHeaderStyle</span>()
+currencyStyle = excel.<span class="f">createCurrencyStyle</span>()
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Price"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="n">99.99</span>, currencyStyle)</code></pre></div>
+<h2 id="p-api-excelwriter-column-and-row-formatting">Column and Row Formatting<a class="anchor" href="#p-api-excelwriter-column-and-row-formatting">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setColumnWidth(col, width)</code></td><td>Set column width (in characters)</td></tr><tr><td><code>setRowHeight(row, height)</code></td><td>Set row height (in points)</td></tr><tr><td><code>autoFitColumn(col)</code></td><td>Auto-fit column width (approximate)</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setColumnWidth</span>(<span class="n">1</span>, <span class="n">20</span>)   <span class="c"># Column A = 20 characters wide</span>
+excel.<span class="f">setColumnWidth</span>(<span class="n">2</span>, <span class="n">15</span>)   <span class="c"># Column B = 15 characters wide</span>
+excel.<span class="f">setRowHeight</span>(<span class="n">1</span>, <span class="n">30</span>)     <span class="c"># Row 1 = 30 points tall</span></code></pre></div>
+<h2 id="p-api-excelwriter-merged-cells">Merged Cells<a class="anchor" href="#p-api-excelwriter-merged-cells">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">mergeCells</span>(row1, col1, row2, col2)</code></pre></div>
+<p>Merges cells from (row1, col1) to (row2, col2).</p>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Title"</span>)
+excel.<span class="f">mergeCells</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">4</span>)  <span class="c"># Merge A1:D1</span>
+
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Subtitle"</span>)
+excel.<span class="f">mergeCells</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="n">5</span>, <span class="n">1</span>)  <span class="c"># Merge A3:A5 (vertical)</span></code></pre></div>
+<h2 id="p-api-excelwriter-auto-filter">Auto Filter<a class="anchor" href="#p-api-excelwriter-auto-filter">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setAutoFilter</span>(row1, col1, row2, col2)</code></pre></div>
+<p>Adds filter dropdowns to the specified range.</p>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Add headers and data rows...</span>
+<span class="c"># Enable filter on the data range</span>
+excel.<span class="f">setAutoFilter</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">10</span>, <span class="n">3</span>)  <span class="c"># A1:C10</span></code></pre></div>
+<h2 id="p-api-excelwriter-freeze-panes">Freeze Panes<a class="anchor" href="#p-api-excelwriter-freeze-panes">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>freezePanes(row, col)</code></td><td>Freeze above row and left of column</td></tr><tr><td><code>freezeTopRow()</code></td><td>Freeze first row only</td></tr><tr><td><code>freezeFirstColumn()</code></td><td>Freeze first column only</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">freezeTopRow</span>()        <span class="c"># Freeze row 1</span>
+excel.<span class="f">freezeFirstColumn</span>()   <span class="c"># Freeze column A</span>
+excel.<span class="f">freezePanes</span>(<span class="n">2</span>, <span class="n">2</span>)     <span class="c"># Freeze row 1 AND column A</span></code></pre></div>
+<h2 id="p-api-excelwriter-images">Images<a class="anchor" href="#p-api-excelwriter-images">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">addImage</span>(imagePath, row, col, width, height)</code></pre></div>
+<p><strong>Parameters:</strong></p>
+<ul><li><code>imagePath</code> - Path to image file (PNG, JPG, BMP, GIF)</li><li><code>row</code>, <code>col</code> - Cell position for top-left corner</li><li><code>width</code> - Width in cells (default: 5)</li><li><code>height</code> - Height in cells (default: 5)</li></ul>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">addImage</span>(<span class="s">"logo.png"</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">3</span>)      <span class="c"># A1, 4 cells wide, 3 cells tall</span>
+excel.<span class="f">addImage</span>(<span class="s">"chart.jpg"</span>, <span class="n">10</span>, <span class="n">1</span>, <span class="n">8</span>, <span class="n">6</span>)    <span class="c"># A10, 8x6 cells</span></code></pre></div>
+<p><strong>Supported Formats:</strong> PNG, JPG, JPEG, BMP, GIF</p>
+<h2 id="p-api-excelwriter-saving">Saving<a class="anchor" href="#p-api-excelwriter-saving">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>result = excel.<span class="f">save</span>(filename)</code></pre></div>
+<p>Returns <code>true</code> if successful, <code>false</code> otherwise.</p>
+<div class="pager"><a href="#p-samples"><small>Previous</small>Samples</a><a class="next" href="#p-api-functions"><small>Next</small>Functions, constants and colors</a></div>
+<footer class="site">XLSXLib - Excel files for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-functions"><article>
+<h1>Functions, constants and colors</h1><p class="lead">The quick export functions, the constants and the color names.</p>
+<h2 id="p-api-functions-quick-functions">Quick Functions<a class="anchor" href="#p-api-functions-quick-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>quickExcel(filename, data, sheetName)</code></td><td>Create simple Excel from 2D list</td></tr><tr><td><code>listToExcel(data, filename, sheetName, hasHeader)</code></td><td>Export list with optional header</td></tr><tr><td><code>listsToExcel(dataList, filename)</code></td><td>Create multiple sheets</td></tr></tbody></table></div>
+<h2 id="p-api-functions-constants">Constants<a class="anchor" href="#p-api-functions-constants">#</a></h2>
+<h3 id="p-api-functions-alignment">Alignment<a class="anchor" href="#p-api-functions-alignment">#</a></h3>
+<ul><li><code>EXCEL_ALIGN_LEFT</code>, <code>EXCEL_ALIGN_CENTER</code>, <code>EXCEL_ALIGN_RIGHT</code></li><li><code>EXCEL_ALIGN_TOP</code>, <code>EXCEL_ALIGN_MIDDLE</code>, <code>EXCEL_ALIGN_BOTTOM</code></li></ul>
+<h3 id="p-api-functions-border-styles">Border Styles<a class="anchor" href="#p-api-functions-border-styles">#</a></h3>
+<ul><li><code>EXCEL_BORDER_THIN</code>, <code>EXCEL_BORDER_MEDIUM</code>, <code>EXCEL_BORDER_THICK</code></li><li><code>EXCEL_BORDER_DOUBLE</code>, <code>EXCEL_BORDER_DASHED</code>, <code>EXCEL_BORDER_DOTTED</code></li></ul>
+<h3 id="p-api-functions-number-formats">Number Formats<a class="anchor" href="#p-api-functions-number-formats">#</a></h3>
+<ul><li><code>EXCEL_FORMAT_GENERAL</code> (0)</li><li><code>EXCEL_FORMAT_NUMBER</code> (1)</li><li><code>EXCEL_FORMAT_CURRENCY</code> (164)</li><li><code>EXCEL_FORMAT_PERCENTAGE</code> (10)</li><li><code>EXCEL_FORMAT_DATE</code> (14)</li><li><code>EXCEL_FORMAT_TIME</code> (21)</li><li><code>EXCEL_FORMAT_DATETIME</code> (22)</li></ul>
+<h2 id="p-api-functions-color-reference">Color Reference<a class="anchor" href="#p-api-functions-color-reference">#</a></h2>
+<h3 id="p-api-functions-named-colors">Named Colors<a class="anchor" href="#p-api-functions-named-colors">#</a></h3>
+<p>black, white, red, green, blue, yellow, orange, purple, gray/grey, navy, teal, maroon, silver, lime, aqua, fuchsia, olive</p>
+<h3 id="p-api-functions-hex-colors">Hex Colors<a class="anchor" href="#p-api-functions-hex-colors">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">createStyle</span>([:bgColor = <span class="s">"FF5733"</span>])      <span class="c"># Without #</span>
+excel.<span class="f">createStyle</span>([:fontColor = <span class="s">"#3498DB"</span>])   <span class="c"># With #</span></code></pre></div>
+<div class="pager"><a href="#p-api-excelwriter"><small>Previous</small>ExcelWriter</a><span></span></div>
+<footer class="site">XLSXLib - Excel files for Ring, made with ringdoc.</footer>
+</article></section></main>
+<script>/* a short code block stays on one page; a long one may be split */
+document.querySelectorAll('.code').forEach(function (c) { if (c.offsetHeight < 480) { c.classList.add('keep'); } });</script></body></html>

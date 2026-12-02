@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExcelWriter · XLSXLib</title>
+<meta name="description" content="The class that builds a workbook: sheets, cells, styles, merged cells, filters, frozen panes, images and saving.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">X</span>XLSXLib<small>Excel files for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-excelwriter.html" class="cur">ExcelWriter</a>
+<a href="api-functions.html">Functions, constants and colors</a>
+</nav>
+<main>
+<article>
+<h1>ExcelWriter</h1><p class="lead">The class that builds a workbook: sheets, cells, styles, merged cells, filters, frozen panes, images and saving.</p>
+<h2 id="excelwriter-class">ExcelWriter Class<a class="anchor" href="#excelwriter-class">#</a></h2>
+<h3 id="constructor">Constructor<a class="anchor" href="#constructor">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()</code></pre></div>
+<p>Creates a new Excel workbook.</p>
+<h2 id="document-properties">Document Properties<a class="anchor" href="#document-properties">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setAuthor(author)</code></td><td>Set document author</td></tr><tr><td><code>setTitle(title)</code></td><td>Set document title</td></tr><tr><td><code>setCompany(company)</code></td><td>Set company name</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setAuthor</span>(<span class="s">"John Doe"</span>)
+excel.<span class="f">setTitle</span>(<span class="s">"Sales Report 2025"</span>)
+excel.<span class="f">setCompany</span>(<span class="s">"ABC Corporation"</span>)</code></pre></div>
+<h2 id="sheet-management">Sheet Management<a class="anchor" href="#sheet-management">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addSheet(name)</code></td><td>Add a new worksheet</td></tr><tr><td><code>selectSheet(index)</code></td><td>Select sheet by index (1-based)</td></tr><tr><td><code>selectSheetByName(name)</code></td><td>Select sheet by name</td></tr><tr><td><code>getSheetCount()</code></td><td>Get number of sheets</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">addSheet</span>(<span class="s">"Sales"</span>)
+excel.<span class="f">addSheet</span>(<span class="s">"Expenses"</span>)
+excel.<span class="f">selectSheet</span>(<span class="n">1</span>)        <span class="c"># Select first sheet</span>
+excel.<span class="f">selectSheetByName</span>(<span class="s">"Expenses"</span>)  <span class="c"># Select by name</span>
+? excel.<span class="f">getSheetCount</span>()     <span class="c"># Output: 2</span></code></pre></div>
+<h2 id="cell-operations">Cell Operations<a class="anchor" href="#cell-operations">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setCell(row, col, value)</code></td><td>Set cell value (auto-detects type)</td></tr><tr><td><code>setCellWithStyle(row, col, value, styleId)</code></td><td>Set cell with specific style</td></tr><tr><td><code>setFormula(row, col, formula)</code></td><td>Set cell formula (without =)</td></tr><tr><td><code>setNumber(row, col, value)</code></td><td>Set numeric value</td></tr><tr><td><code>setDate(row, col, year, month, day)</code></td><td>Set date value</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Text"</span>)          <span class="c"># String</span>
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">42</span>)              <span class="c"># Number</span>
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">3</span>, <span class="n">3.14159</span>)         <span class="c"># Decimal</span>
+excel.<span class="f">setFormula</span>(<span class="n">1</span>, <span class="n">4</span>, <span class="s">"A1&amp;B1"</span>)      <span class="c"># Formula (without =)</span>
+excel.<span class="f">setFormula</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"SUM(A1:C1)"</span>) <span class="c"># Sum formula</span>
+excel.<span class="f">setDate</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="n">2025</span>, <span class="n">12</span>, <span class="n">25</span>)    <span class="c"># Date</span></code></pre></div>
+<h2 id="bulk-data-operations">Bulk Data Operations<a class="anchor" href="#bulk-data-operations">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>exportList(data, startRow, startCol, hasHeader)</code></td><td>Export 2D list to cells</td></tr><tr><td><code>setRow(row, values, startCol)</code></td><td>Set entire row</td></tr><tr><td><code>setColumn(col, values, startRow)</code></td><td>Set entire column</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Export a 2D list with header formatting</span>
+data = [
+    [<span class="s">"Name"</span>, <span class="s">"Score"</span>],
+    [<span class="s">"Alice"</span>, <span class="n">95</span>],
+    [<span class="s">"Bob"</span>, <span class="n">87</span>]
+]
+excel.<span class="f">exportList</span>(data, <span class="n">1</span>, <span class="n">1</span>, <span class="k">true</span>)  <span class="c"># true = first row is header</span>
+
+<span class="c"># Set a row of values</span>
+excel.<span class="f">setRow</span>(<span class="n">5</span>, [<span class="s">"Total"</span>, <span class="n">182</span>], <span class="n">1</span>)
+
+<span class="c"># Set a column of values</span>
+excel.<span class="f">setColumn</span>(<span class="n">3</span>, [<span class="s">"A"</span>, <span class="s">"B"</span>, <span class="s">"C"</span>], <span class="n">1</span>)</code></pre></div>
+<h2 id="styling">Styling<a class="anchor" href="#styling">#</a></h2>
+<h3 id="creating-styles">Creating Styles<a class="anchor" href="#creating-styles">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>styleId = excel.<span class="f">createStyle</span>(options)</code></pre></div>
+<p><strong>Available Options:</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:bold</code></td><td>Boolean</td><td>Bold text</td></tr><tr><td><code>:italic</code></td><td>Boolean</td><td>Italic text</td></tr><tr><td><code>:fontName</code></td><td>String</td><td>Font name (e.g., "Arial")</td></tr><tr><td><code>:fontSize</code></td><td>Number</td><td>Font size in points</td></tr><tr><td><code>:fontColor</code></td><td>String</td><td>Font color (name or hex)</td></tr><tr><td><code>:bgColor</code></td><td>String</td><td>Background color (name or hex)</td></tr><tr><td><code>:align</code></td><td>String</td><td>Horizontal alignment: "left", "center", "right"</td></tr><tr><td><code>:valign</code></td><td>String</td><td>Vertical alignment: "top", "center", "bottom"</td></tr><tr><td><code>:wrap</code></td><td>Boolean</td><td>Wrap text in cell</td></tr><tr><td><code>:border</code></td><td>String</td><td>Border style (see below)</td></tr><tr><td><code>:borderColor</code></td><td>String</td><td>Border color (name or hex)</td></tr><tr><td><code>:numberFormat</code></td><td>Number</td><td>Number format ID (see constants)</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Create a custom style</span>
+myStyle = excel.<span class="f">createStyle</span>([
+    :bold = <span class="k">true</span>,
+    :italic = <span class="k">true</span>,
+    :fontName = <span class="s">"Arial"</span>,
+    :fontSize = <span class="n">14</span>,
+    :fontColor = <span class="s">"FF0000"</span>,
+    :bgColor = <span class="s">"FFFF00"</span>,
+    :align = <span class="s">"center"</span>,
+    :valign = <span class="s">"center"</span>,
+    :wrap = <span class="k">true</span>,
+    :border = <span class="s">"thin"</span>,
+    :borderColor = <span class="s">"000000"</span>
+])
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Styled Cell"</span>, myStyle)</code></pre></div>
+<h3 id="pre-defined-style-methods">Pre-defined Style Methods<a class="anchor" href="#pre-defined-style-methods">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>createHeaderStyle()</code></td><td>Blue background, white bold text, centered</td></tr><tr><td><code>createCurrencyStyle()</code></td><td>Currency number format</td></tr><tr><td><code>createPercentageStyle()</code></td><td>Percentage number format</td></tr><tr><td><code>createDateStyle()</code></td><td>Date number format</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>headerStyle = excel.<span class="f">createHeaderStyle</span>()
+currencyStyle = excel.<span class="f">createCurrencyStyle</span>()
+
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Price"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="n">99.99</span>, currencyStyle)</code></pre></div>
+<h2 id="column-and-row-formatting">Column and Row Formatting<a class="anchor" href="#column-and-row-formatting">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setColumnWidth(col, width)</code></td><td>Set column width (in characters)</td></tr><tr><td><code>setRowHeight(row, height)</code></td><td>Set row height (in points)</td></tr><tr><td><code>autoFitColumn(col)</code></td><td>Auto-fit column width (approximate)</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setColumnWidth</span>(<span class="n">1</span>, <span class="n">20</span>)   <span class="c"># Column A = 20 characters wide</span>
+excel.<span class="f">setColumnWidth</span>(<span class="n">2</span>, <span class="n">15</span>)   <span class="c"># Column B = 15 characters wide</span>
+excel.<span class="f">setRowHeight</span>(<span class="n">1</span>, <span class="n">30</span>)     <span class="c"># Row 1 = 30 points tall</span></code></pre></div>
+<h2 id="merged-cells">Merged Cells<a class="anchor" href="#merged-cells">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">mergeCells</span>(row1, col1, row2, col2)</code></pre></div>
+<p>Merges cells from (row1, col1) to (row2, col2).</p>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Title"</span>)
+excel.<span class="f">mergeCells</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">4</span>)  <span class="c"># Merge A1:D1</span>
+
+excel.<span class="f">setCell</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="s">"Subtitle"</span>)
+excel.<span class="f">mergeCells</span>(<span class="n">3</span>, <span class="n">1</span>, <span class="n">5</span>, <span class="n">1</span>)  <span class="c"># Merge A3:A5 (vertical)</span></code></pre></div>
+<h2 id="auto-filter">Auto Filter<a class="anchor" href="#auto-filter">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">setAutoFilter</span>(row1, col1, row2, col2)</code></pre></div>
+<p>Adds filter dropdowns to the specified range.</p>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Add headers and data rows...</span>
+<span class="c"># Enable filter on the data range</span>
+excel.<span class="f">setAutoFilter</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">10</span>, <span class="n">3</span>)  <span class="c"># A1:C10</span></code></pre></div>
+<h2 id="freeze-panes">Freeze Panes<a class="anchor" href="#freeze-panes">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>freezePanes(row, col)</code></td><td>Freeze above row and left of column</td></tr><tr><td><code>freezeTopRow()</code></td><td>Freeze first row only</td></tr><tr><td><code>freezeFirstColumn()</code></td><td>Freeze first column only</td></tr></tbody></table></div>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">freezeTopRow</span>()        <span class="c"># Freeze row 1</span>
+excel.<span class="f">freezeFirstColumn</span>()   <span class="c"># Freeze column A</span>
+excel.<span class="f">freezePanes</span>(<span class="n">2</span>, <span class="n">2</span>)     <span class="c"># Freeze row 1 AND column A</span></code></pre></div>
+<h2 id="images">Images<a class="anchor" href="#images">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">addImage</span>(imagePath, row, col, width, height)</code></pre></div>
+<p><strong>Parameters:</strong></p>
+<ul><li><code>imagePath</code> - Path to image file (PNG, JPG, BMP, GIF)</li><li><code>row</code>, <code>col</code> - Cell position for top-left corner</li><li><code>width</code> - Width in cells (default: 5)</li><li><code>height</code> - Height in cells (default: 5)</li></ul>
+<p><strong>Example:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">addImage</span>(<span class="s">"logo.png"</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">3</span>)      <span class="c"># A1, 4 cells wide, 3 cells tall</span>
+excel.<span class="f">addImage</span>(<span class="s">"chart.jpg"</span>, <span class="n">10</span>, <span class="n">1</span>, <span class="n">8</span>, <span class="n">6</span>)    <span class="c"># A10, 8x6 cells</span></code></pre></div>
+<p><strong>Supported Formats:</strong> PNG, JPG, JPEG, BMP, GIF</p>
+<h2 id="saving">Saving<a class="anchor" href="#saving">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>result = excel.<span class="f">save</span>(filename)</code></pre></div>
+<p>Returns <code>true</code> if successful, <code>false</code> otherwise.</p>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-functions.html"><small>Next</small>Functions, constants and colors</a></div>
+<footer class="site">XLSXLib - Excel files for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

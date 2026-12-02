@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · XLSXLib</title>
+<meta name="description" content="Install the package and write the first spreadsheets.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">X</span>XLSXLib<small>Excel files for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-excelwriter.html">ExcelWriter</a>
+<a href="api-functions.html">Functions, constants and colors</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package and write the first spreadsheets.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install xlsxlib from ringpackages</code></pre></div>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<h3 id="simple-spreadsheet">Simple Spreadsheet<a class="anchor" href="#simple-spreadsheet">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">addSheet</span>(<span class="s">"Data"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Hello"</span>)
+excel.<span class="f">setCell</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"World"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="n">42</span>)
+excel.<span class="f">save</span>(<span class="s">"output.xlsx"</span>)</code></pre></div>
+<h3 id="quick-export-function">Quick Export Function<a class="anchor" href="#quick-export-function">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+data = [
+    [<span class="s">"Name"</span>, <span class="s">"Age"</span>, <span class="s">"City"</span>],
+    [<span class="s">"Ahmed"</span>, <span class="n">25</span>, <span class="s">"Cairo"</span>],
+    [<span class="s">"Sara"</span>, <span class="n">30</span>, <span class="s">"Riyadh"</span>]
+]
+
+quickExcel(<span class="s">"output.xlsx"</span>, data, <span class="s">"People"</span>)</code></pre></div>
+<h3 id="using-styles">Using Styles<a class="anchor" href="#using-styles">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xlsxlib.ring"</span>
+
+excel = <span class="k">new</span> <span class="t">ExcelWriter</span>()
+excel.<span class="f">addSheet</span>(<span class="s">"Report"</span>)
+
+<span class="c"># Create a header style</span>
+headerStyle = excel.<span class="f">createStyle</span>([
+    :bold = <span class="k">true</span>,
+    :bgColor = <span class="s">"4472C4"</span>,
+    :fontColor = <span class="s">"FFFFFF"</span>,
+    :align = <span class="s">"center"</span>
+])
+
+<span class="c"># Apply style to cells</span>
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="s">"Product"</span>, headerStyle)
+excel.<span class="f">setCellWithStyle</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">"Price"</span>, headerStyle)
+
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">1</span>, <span class="s">"Laptop"</span>)
+excel.<span class="f">setCell</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">999.99</span>)
+
+excel.<span class="f">save</span>(<span class="s">"report.xlsx"</span>)</code></pre></div>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">XLSXLib - Excel files for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

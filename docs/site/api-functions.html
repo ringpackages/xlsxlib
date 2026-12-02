@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions, constants and colors · XLSXLib</title>
+<meta name="description" content="The quick export functions, the constants and the color names.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">X</span>XLSXLib<small>Excel files for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-excelwriter.html">ExcelWriter</a>
+<a href="api-functions.html" class="cur">Functions, constants and colors</a>
+</nav>
+<main>
+<article>
+<h1>Functions, constants and colors</h1><p class="lead">The quick export functions, the constants and the color names.</p>
+<h2 id="quick-functions">Quick Functions<a class="anchor" href="#quick-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>quickExcel(filename, data, sheetName)</code></td><td>Create simple Excel from 2D list</td></tr><tr><td><code>listToExcel(data, filename, sheetName, hasHeader)</code></td><td>Export list with optional header</td></tr><tr><td><code>listsToExcel(dataList, filename)</code></td><td>Create multiple sheets</td></tr></tbody></table></div>
+<h2 id="constants">Constants<a class="anchor" href="#constants">#</a></h2>
+<h3 id="alignment">Alignment<a class="anchor" href="#alignment">#</a></h3>
+<ul><li><code>EXCEL_ALIGN_LEFT</code>, <code>EXCEL_ALIGN_CENTER</code>, <code>EXCEL_ALIGN_RIGHT</code></li><li><code>EXCEL_ALIGN_TOP</code>, <code>EXCEL_ALIGN_MIDDLE</code>, <code>EXCEL_ALIGN_BOTTOM</code></li></ul>
+<h3 id="border-styles">Border Styles<a class="anchor" href="#border-styles">#</a></h3>
+<ul><li><code>EXCEL_BORDER_THIN</code>, <code>EXCEL_BORDER_MEDIUM</code>, <code>EXCEL_BORDER_THICK</code></li><li><code>EXCEL_BORDER_DOUBLE</code>, <code>EXCEL_BORDER_DASHED</code>, <code>EXCEL_BORDER_DOTTED</code></li></ul>
+<h3 id="number-formats">Number Formats<a class="anchor" href="#number-formats">#</a></h3>
+<ul><li><code>EXCEL_FORMAT_GENERAL</code> (0)</li><li><code>EXCEL_FORMAT_NUMBER</code> (1)</li><li><code>EXCEL_FORMAT_CURRENCY</code> (164)</li><li><code>EXCEL_FORMAT_PERCENTAGE</code> (10)</li><li><code>EXCEL_FORMAT_DATE</code> (14)</li><li><code>EXCEL_FORMAT_TIME</code> (21)</li><li><code>EXCEL_FORMAT_DATETIME</code> (22)</li></ul>
+<h2 id="color-reference">Color Reference<a class="anchor" href="#color-reference">#</a></h2>
+<h3 id="named-colors">Named Colors<a class="anchor" href="#named-colors">#</a></h3>
+<p>black, white, red, green, blue, yellow, orange, purple, gray/grey, navy, teal, maroon, silver, lime, aqua, fuchsia, olive</p>
+<h3 id="hex-colors">Hex Colors<a class="anchor" href="#hex-colors">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>excel.<span class="f">createStyle</span>([:bgColor = <span class="s">"FF5733"</span>])      <span class="c"># Without #</span>
+excel.<span class="f">createStyle</span>([:fontColor = <span class="s">"#3498DB"</span>])   <span class="c"># With #</span></code></pre></div>
+<div class="pager"><a href="api-excelwriter.html"><small>Previous</small>ExcelWriter</a><span></span></div>
+<footer class="site">XLSXLib - Excel files for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
