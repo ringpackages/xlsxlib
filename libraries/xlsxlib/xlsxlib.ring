@@ -1,5 +1,5 @@
 /*
-    XLSXLib - PowerPoint Library for Ring Programming Language
+    XLSXLib - Excel Library for Ring Programming Language
 */
 
 load "lib/constants.rh"
